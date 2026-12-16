@@ -1,0 +1,12 @@
+<div class="container mt-4"><h2>My Music Collection</h2>
+@if(loading){<p>Loading albums...</p>}
+@if(error){<p class="alert alert-danger">{{error}}</p>}
+<div class="row mt-3">
+@for(album of albums;track album.id){
+<div class="col-md-4 mb-4"><div class="card h-100">
+@if(album.image){<img class="card-img-top album-art" [src]="album.image" [alt]="album.title + ' album cover'">}
+@else{<div class="album-placeholder">No album cover</div>}
+<div class="card-body"><h5 class="card-title">{{album.title}}</h5><p class="card-text">{{album.artist}}</p><a class="btn btn-primary" [routerLink]="['/albums',album.id]">View Album</a></div>
+</div></div>
+} @empty { @if(!loading && !error){<p>No albums found.</p>} }
+</div></div>

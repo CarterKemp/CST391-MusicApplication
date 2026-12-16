@@ -1,0 +1,5 @@
+<div class="container mt-4"><h2>Artist List</h2>
+@if(error){<p class="alert alert-danger">{{error}}</p>}
+<table class="table table-striped mt-3"><thead><tr><th>Artist Name</th><th>Albums</th></tr></thead><tbody>
+@for(artist of artists;track artist.artist){<tr><td>{{artist.artist}}</td><td><a [routerLink]="['/albums']" [queryParams]="{artist:artist.artist}">View albums</a></td></tr>}
+</tbody></table></div>

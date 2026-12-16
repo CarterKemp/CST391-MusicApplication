@@ -1,0 +1,11 @@
+<div class="container mt-4">
+@if(error){<div class="alert alert-danger">{{error}}</div>}
+@if(album){<h2>{{album.title}}</h2><h4>{{album.artist}}</h4>
+@if(album.image){<img class="album-art-detail mt-2 mb-3" [src]="album.image" [alt]="album.title + ' album cover'">}
+<p><strong>Year:</strong> {{album.year}}</p><p><strong>Description:</strong> {{album.description || 'No description available.'}}</p>
+<div class="d-flex gap-2 mb-4"><a class="btn btn-secondary" routerLink="/albums">Back to Albums</a><a class="btn btn-primary" [routerLink]="['/edit-album',album.id]">Edit Album</a><button class="btn btn-outline-danger" type="button" [disabled]="busy" (click)="remove()">Delete Album</button></div>
+<h3>Tracks</h3><table class="table table-striped"><thead><tr><th>#</th><th>Track</th><th>Video</th></tr></thead><tbody>
+@for(track of album.tracks;track track.id){<tr><td>{{track.number}}</td><td>{{track.title}}</td><td>@if(track.video_url){<a [href]="track.video_url" target="_blank" rel="noopener noreferrer">Watch</a>}</td></tr>} @empty {<tr><td colspan="3">No tracks available.</td></tr>}
+</tbody></table>
+}
+</div>

@@ -1,0 +1,21 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container"><a class="navbar-brand" routerLink="/">My Music Collection</a>
+    <div class="navbar-nav me-auto">
+      <a class="nav-link" routerLink="/albums">Albums</a>
+      <a class="nav-link" routerLink="/artists">Artists</a>
+      <a class="nav-link" routerLink="/create-album">Create Album</a>
+      <a class="nav-link" href="https://www.gcu.edu" target="_blank" rel="noopener">GCU Home Page</a>
+    </div>
+    <button class="btn btn-outline-light" type="button" (click)="showAbout=true">About</button>
+  </div>
+</nav>
+<router-outlet />
+@if(showAbout){
+<div class="modal-backdrop fade show"></div>
+<div class="modal show d-block" tabindex="-1" role="dialog" aria-modal="true" aria-label="About" (click)="showAbout=false">
+ <div class="modal-dialog" (click)="$event.stopPropagation()">
+  <div class="modal-content"><div class="modal-header"><h5 class="modal-title">About</h5><button type="button" class="btn-close" aria-label="Close" (click)="showAbout=false"></button></div>
+  <div class="modal-body"><p>CST-391 Activity 4</p><p>My Music Collection Angular Application</p><p>Connected to the Express MusicAPI and MySQL.</p></div></div>
+ </div>
+</div>
+}
